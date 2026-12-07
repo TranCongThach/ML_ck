@@ -1,0 +1,8 @@
+# Keep SHA-256-verified runtime files byte-identical on checkout.
+/Grid_Based_Clustering_Final.ipynb -text
+/requirements.txt -text
+/requirements-notebook.txt -text
+/data/raw/events/events_European_Championship.json -text
+/data/processed/passes_cleaned.csv -text
+/results/final-a-verification/splits/euro2016-split-v1.0.csv -text
+/results/final-a-verification/a14-a15-early-2026-12-07-4e61c8b2/dev-val-quality.csv -text
