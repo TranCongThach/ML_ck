@@ -1,6 +1,6 @@
-# Bàn giao thành viên C · Dev/Val
+# Bàn giao thành viên C · Dev/Val và Test
 
-Phần C nằm sau `END_MEMBER_A` trong [notebook chung](../../Grid_Based_Clustering_Final.ipynb). Giữ `DEVELOPMENT_MODE` và chạy từ đầu. Nhãn đối chứng cho từng sự kiện được tái tạo cục bộ trong `results/member-c-dev-val/` và kiểm join bằng helper của A.
+Phần C nằm sau `END_MEMBER_B` trong [notebook chung](../../Grid_Based_Clustering_Final.ipynb). Giữ `DEVELOPMENT_MODE` và chạy từ đầu. Nhãn đối chứng cho từng sự kiện được tái tạo cục bộ trong `results/member-c-dev-val/` và kiểm join bằng helper của A.
 
 | Việc | Bằng chứng |
 |---|---|
@@ -19,8 +19,33 @@ Lượt xác minh phần C chạy các ô notebook theo thứ tự trên Windows
 
 DBSCAN là ứng viên đứng đầu trong dải DBSCAN đã thử. Điểm âm trên Val cho thấy cần đọc chất lượng của các cụm cùng số điểm bị bỏ lại. Bảng này chỉ dùng cho lựa chọn trước freeze.
 
-**C05 · Chuẩn bị freeze.** Xem [hồ sơ đề xuất khóa cấu hình](MEMBER_C_FREEZE_DRAFT.md) để đối chiếu ba ứng viên, quy tắc đánh giá và provenance. Chờ B xác nhận B07 và nhóm duyệt trước khi mở Test.
+## C05 · Gate B và cấu hình khóa
 
-Ứng viên tạm từ nhánh B là lưới 15×15 và hệ số ngưỡng tương đối 0,75, với kết nối 4 hướng. B07 cần đối chiếu lại theo quy tắc C04. Hai ứng viên đối chứng nằm trong bảng ứng viên trên nhánh này. Trạng thái C05 là **chờ xác nhận**, Gate B và Gate C vẫn đóng.
+Người dùng xác nhận có quyền chốt Gate B và cho phép thực hiện vào 12/12/2026. [Hồ sơ đã duyệt](configuration-freeze.json) được commit tại `253cc60` trước khi tính bất kỳ chỉ số Test nào. Cấu hình giữ theo lựa chọn Dev/Val.
 
-**C06–C09 · Sau freeze.** Sau Gate B, chạy đối chứng trên Test một lượt bằng cấu hình khóa, nhận nhãn Grid B08 và tổng hợp cả ba mô hình. Khóa kết quả ở Gate C trước khi tích hợp bàn giao cuối A/B. Nhánh này chưa chạy mô hình trên Test.
+- Grid 15×15, hệ số 0,75, kết nối chung cạnh. Ngưỡng Test là `ceil(0,75 × 8344 / 225) = 28` điểm/ô.
+- K-Means dùng K = 2, seed 42 và 20 lần khởi tạo mỗi lượt fit.
+- DBSCAN dùng eps = 0,03 trên tọa độ chuẩn hóa và min_samples = 30.
+
+## C06–C07 · So sánh trên Test
+
+Cả ba mô hình phân cụm độc lập trên cùng 8.344 điểm bắt đầu đường chuyền thuộc 10 trận Test trong split 1.0. Bước lựa chọn tham số kết thúc trước Test. Bao phủ là số điểm được gán cụm chia cho 8.344. Silhouette, Davies–Bouldin và WCSS tính trên phần được gán của mỗi mô hình. Runtime tính bằng giây, là trung vị ba lượt phân cụm và gán nhãn trên một luồng, ngoài thời gian đo chỉ số.
+
+| Mô hình | Cụm | Đã gán | Nhiễu | Bao phủ | Silhouette ↑ | DBI ↓ | WCSS | Runtime (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Grid 2D | 2 | 7.174 | 1.170 | 85,98% | 0,1459 | 0,9730 | 736,9732 | 0,0002 |
+| K-Means | 2 | 8.344 | 0 | 100,00% | 0,4350 | 0,9254 | 522,6204 | 0,0371 |
+| DBSCAN | 4 | 6.801 | 1.543 | 81,51% | 0,1385 | 0,7922 | 465,9913 | 0,0590 |
+
+K-Means đạt Silhouette cao nhất và gán toàn bộ điểm trong lần đánh giá này. DBSCAN có DBI thấp nhất trên phần điểm mà mô hình gán được. Grid cho phép diễn giải kết quả theo các ô sân đủ mật độ và các ô liền cạnh. Silhouette và DBI phản ánh hình học của các nhóm đã gán theo định nghĩa từng chỉ số. So sánh WCSS cần đọc cùng số cụm và số điểm đã gán vì hai yếu tố đó khác nhau giữa các mô hình.
+
+## C08–C09 · Hồ sơ kết quả và tích hợp
+
+- [Bảng chỉ số và cấu hình](../../results/member-c-test/metrics.csv) và [nhãn theo event_id](../../results/member-c-test/labels.csv.gz). Nhãn `-1` là nhiễu. File nhãn có 25.032 dòng dữ liệu, đúng 8.344 ID duy nhất cho mỗi mô hình và cùng tập ID giữa ba mô hình.
+- Đối chiếu kết quả với freeze theo phạm vi, cấu hình, số dòng, phiên bản schema, hash nguồn và hash membership. Số cụm, số điểm đã gán và số nhiễu trong bảng khớp file nhãn.
+- Notebook ghép các cell A/B/C hiện có đã chạy từ đầu và qua 100 phép kiểm được thực thi trong notebook. Chạy lại với biến môi trường `ML_CK_TEST_OUTPUT` trỏ tới một thư mục mới để tái lập Test. Kết quả đánh giá đã được khóa kỹ thuật. C09 còn bước tích hợp bàn giao Final của A sau khi pha Final của nhóm được mở.
+
+SHA-256 của hai tệp kết quả đã khóa:
+
+- `metrics.csv` → `8eb12cadc71244d1fcbffb65ff040a3bc5dc90045c82e170281b01f0d91f188f`
+- `labels.csv.gz` → `2fa24bab208ca3e7f3d75dc763d307aeccad9d2fe67348004fb5f5a45b05ede3`
