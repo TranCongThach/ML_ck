@@ -1,6 +1,6 @@
 # C05 · Hồ sơ đề xuất khóa cấu hình
 
-**Trạng thái: chờ B07 và nhóm xác nhận. Gate B và Gate C vẫn đóng.** Hồ sơ dùng kết quả Development và Validation. Test chưa được dùng để chọn tham số hoặc chạy mô hình.
+**Trạng thái: hồ sơ B07 đã chuẩn bị, chờ nhóm duyệt. Gate B và Gate C vẫn đóng.** Hồ sơ dùng kết quả Development và Validation. Test chưa được dùng để chọn tham số hoặc chạy mô hình. Xem [bàn giao B07](MEMBER_B07_HANDOFF.md) và [cấu hình máy đọc](configuration-freeze-draft.json).
 
 ## Cấu hình đề xuất
 
