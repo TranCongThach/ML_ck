@@ -30,6 +30,10 @@
 
 ## Điều kiện chuyển sang đánh giá cuối
 
+**Kiểm tra tương thích trước tích hợp:** Chạy phần chuẩn bị dữ liệu của nhánh B và ba cấu hình ứng viên trên cùng 8.718 điểm Validation. Số cụm lần lượt là 2, 2 và 5. Silhouette lần lượt là 0,1213798681, 0,4397154163 và −0,0142606339, khớp các log Dev/Val trong dung sai 1e-8. Phép kiểm dùng ba cấu hình đại diện, chưa chạy lại toàn bộ lượt quét của B/C trong notebook ghép.
+
+Git báo xung đột ở notebook và `.gitignore` khi ghép hai nhánh. Khi tích hợp, đối chiếu theo ID và chủ sở hữu của từng cell. Nhánh B có thay đổi ở 11 cell của A, gồm xử lý biên lưới và kiểm phiên bản NumPy. Giữ các cell C sau `END_MEMBER_B` và để A rà thay đổi phần dữ liệu trước khi cập nhật notebook chung.
+
 1. B xác nhận cấu hình Grid và bàn giao B07. Nhóm xác nhận metric, cách đo runtime và hồ sơ freeze.
 2. Khi Gate B mở, B08 chạy Grid Test. C06 chạy đối chứng trên cùng scope và kiểm nhãn theo event_id.
 3. C07–C08 tổng hợp, đối chiếu cấu hình và provenance rồi khóa kết quả. C09 tích hợp sau khi nhận bàn giao cuối của A và B.
