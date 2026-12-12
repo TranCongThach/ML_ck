@@ -1,0 +1,3 @@
+algorithm,configuration,Development,Validation,status
+kmeans,"{""n_clusters"": 2}",0.4244083114139447,0.43971541626646393,CANDIDATE_PENDING_FREEZE
+dbscan,"{""eps"": 0.03, ""min_samples"": 30}",-0.19327350673444652,-0.14146375237777786,CANDIDATE_PENDING_FREEZE

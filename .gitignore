@@ -34,3 +34,11 @@ __pycache__/
 .env.*
 *.pem
 *.key
+!/results/member-c-dev-val/
+/results/member-c-dev-val/*
+!/results/member-c-dev-val/input-check.csv
+!/results/member-c-dev-val/baseline-sweep.csv
+!/results/member-c-dev-val/baseline-candidates.csv
+
+!/results/member-b-dev-val/
+!/results/member-c-test/

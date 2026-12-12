@@ -1,0 +1,42 @@
+{
+  "status": "PENDING_REVIEW",
+  "protocol_version": "protocol1-c04-draft",
+  "references": {
+    "grid_commit": "185694ab0f32097e4e1b35eaf06eef58fd068295",
+    "evaluation_commit": "145e9170179e7ccd5023b10997ca1df3758e4d34"
+  },
+  "provenance": {
+    "schema_version": "passes21-v1-draft",
+    "source_snapshot_sha256": "2ebf16ab36601fe910d1fd6e42aab9c241ffd577bc89ce51826fe780c449a4ef",
+    "split_version": "1.0",
+    "split_membership_hash": "1d0f6b23c78a74f62b2ed9051bf1d618654578611cd2d15bfd948ad0668f6775"
+  },
+  "feature_order": [
+    "x_start_n",
+    "y_start_n"
+  ],
+  "scope": "Test",
+  "expected_rows": 8344,
+  "models": {
+    "grid": {
+      "b": 15,
+      "alpha": 0.75,
+      "connectivity": 4
+    },
+    "kmeans": {
+      "n_clusters": 2
+    },
+    "dbscan": {
+      "eps": 0.03,
+      "min_samples": 30
+    }
+  },
+  "kmeans_seed": 42,
+  "kmeans_n_init": 20,
+  "runtime": {
+    "repeats": 3,
+    "threads": 1,
+    "statistic": "median",
+    "unit": "seconds"
+  }
+}
