@@ -19,7 +19,7 @@ Lượt xác minh phần C chạy các ô notebook theo thứ tự trên Windows
 
 DBSCAN là ứng viên đứng đầu trong dải DBSCAN đã thử. Điểm âm trên Val cho thấy cần đọc chất lượng của các cụm cùng số điểm bị bỏ lại. Bảng này chỉ dùng cho lựa chọn trước freeze.
 
-**C05 · Chuẩn bị freeze.** Xác nhận quy tắc C04 với B, nhận cấu hình Grid B07 và đối chiếu schema, snapshot, split và membership hash. Ghi cấu hình và seed của cả ba mô hình, quy ước nhiễu, tập tính chỉ số, cách đo runtime và phiên bản protocol. Trình nhóm duyệt trước khi mở Test.
+**C05 · Chuẩn bị freeze.** Xem [hồ sơ đề xuất khóa cấu hình](MEMBER_C_FREEZE_DRAFT.md) để đối chiếu ba ứng viên, quy tắc đánh giá và provenance. Chờ B xác nhận B07 và nhóm duyệt trước khi mở Test.
 
 Ứng viên tạm từ nhánh B là lưới 15×15 và hệ số ngưỡng tương đối 0,75, với kết nối 4 hướng. B07 cần đối chiếu lại theo quy tắc C04. Hai ứng viên đối chứng nằm trong bảng ứng viên trên nhánh này. Trạng thái C05 là **chờ xác nhận**, Gate B và Gate C vẫn đóng.
 
