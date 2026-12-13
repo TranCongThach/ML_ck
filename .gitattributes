@@ -6,3 +6,5 @@
 /data/processed/passes_cleaned.csv -text
 /results/final-a-verification/splits/euro2016-split-v1.0.csv -text
 /results/final-a-verification/a14-a15-early-2026-12-07-4e61c8b2/dev-val-quality.csv -text
+/results/member-c-test/metrics.csv -text
+/results/member-c-test/labels.csv.gz -text

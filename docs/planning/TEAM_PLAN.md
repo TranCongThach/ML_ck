@@ -11,9 +11,9 @@ Hướng câu hỏi để nhóm xem xét là Grid 2D phân cụm vị trí xuấ
 | Mốc | Trạng thái |
 |---|---|
 | A01–A09, A10–A13 Development, A14–A15 Early | PASS theo từng phạm vi. Windows Python 3.13.14, NumPy 2.5.4 là mốc chính. Ubuntu tạm hoãn do M3 lệch Spearman. |
-| Kiểm chứng Windows | 87/87 ca, parity 4.761/4.761, baseline 0 ô lệch. Bằng chứng được tái sử dụng vì notebook và dữ liệu đầu vào giữ nguyên SHA-256. |
+| Kiểm chứng Windows | 87/87 ca, parity 4.761/4.761, baseline 0 ô lệch. Notebook đã đổi sau các bản sửa lỗi và phần B/C; bản chạy lại đầy đủ ngày 13/12/2026 nằm trong bàn giao cuối. |
 | Bàn giao Early | Kỹ thuật READY, xác nhận giao diện PENDING, phát hành NOT_RELEASED. |
-| Gate A / B / C | PASS / CLOSED / CLOSED. Full Euro Analysis và Final Member A Verification NOT_RUN. |
+| Gate A / B / C | PASS / PASS (12/12/2026) / PASS (13/12/2026). A10–A17 Final và C09 xong: [bàn giao cuối](../../results/final/FINAL_HANDOFF.md). |
 
 [Báo cáo kiểm chứng contract](../../results/final-a-verification/a14-a15-early-2026-12-07-4e61c8b2/CONTRACT_VERIFICATION.md)
 
