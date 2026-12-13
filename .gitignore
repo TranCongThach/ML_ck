@@ -34,3 +34,4 @@ __pycache__/
 .env.*
 *.pem
 *.key
+!/results/member-b-dev-val/
