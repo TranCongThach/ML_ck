@@ -17,11 +17,11 @@
 2. **Gate A / Development Readiness:** A06 kiểm cấu trúc/ID toàn raw, khóa membership rồi trích candidates tạm. A áp cùng một quy tắc làm sạch và chuẩn hóa cho mọi split; phép biến đổi học tham số nếu có chỉ fit trên Development. Tọa độ `/100` là quy tắc cố định theo miền.
 3. **DEVELOPMENT_MODE / Early Data Handoff:** A kiểm schema, ID, row accounting và EDA Development; giao Dev/Val, X/ID, mask, Data Contract và provenance sau A14/A15 Early. B/C chọn và kiểm cấu hình trên Development/Validation theo giao thức được chốt.
 4. **Gate B / Configuration Freeze:** trước khi mở Test cho mô hình, B/C lưu snapshot nguồn, split version/hash, cấu hình từng thuật toán, phiên bản Protocol 1, metric chính, noise/coverage/WCSS/runtime và ngưỡng mật độ. Không dùng Test, Full Euro hay `other49` để chọn chúng.
-5. **FINAL_REPORT_MODE / Protocol 1:** B/C chạy ba thuật toán phân cụm riêng trên cùng Test với cấu hình đã khóa. A chỉ kiểm Test về hợp đồng và chất lượng theo rule cố định. Trong lượt Test, Full Euro và `other49` EDA ghi `NOT_RUN`.
+5. **Protocol 1 / Lượt đánh giá Test.** Sau Gate B, cell `bc-frozen-test-run` chạy ba thuật toán trên cùng Test với cấu hình đã khóa khi `ML_CK_TEST_OUTPUT` trỏ đến thư mục mới. Nếu chỉ chạy lượt tái lập Test, đặt `INCLUDE_FINAL_REPORT = False`. Phần chuẩn bị dữ liệu dùng `DEVELOPMENT_MODE`; cờ Final điều khiển riêng phần phân tích sau Gate C.
    Protocol 1 kiểm khả năng chuyển cấu hình sang nhóm trận giữ lại bằng cách phân cụm lại trong scope Test. Mục tiêu là đánh giá cấu hình đã khóa.
-6. **Gate C / Evaluation Locked:** chỉ sau khi kết quả B/C đã khóa và khớp snapshot, split version/hash, cấu hình và protocol, A mới mở phân tích Full Euro, 2 so với 49 và Final Data Handoff. Thiếu bằng chứng khớp giữ `NOT_RUN`.
+6. **Gate C / Evaluation Locked.** Bản nộp dùng `INCLUDE_FINAL_REPORT = True` để trình bày kết quả đã khóa và phân tích Full Euro. Cell `final-gate-code` kiểm trạng thái freeze, hash bảng Test, hash nhãn và provenance trước khi thực hiện phần Final. Lượt trình bày mặc định đọc bảng Test đã khóa.
 
-## 3. Bảng gửi B/C để xác nhận
+## 3. Câu hỏi và đề xuất trước freeze
 
 | Mục | Đề xuất/câu hỏi cần B/C xác nhận |
 |---|---|
@@ -38,4 +38,4 @@
 
 **Hỏi giảng viên nếu còn chưa rõ:** “Thầy/cô có yêu cầu bắt buộc holdout theo trận, giả thuyết định lượng hoặc ablation không? Nếu có, tiêu chí nghiệm thu và phạm vi dữ liệu cho từng mục là gì?”
 
-**Ranh giới:** A06–A09 chỉ mở kiểm toàn vẹn, chất lượng, parity và mask. Gate B/C chưa mở trong cấu hình hiện hành. Bảng membership và các số đếm DQ là bằng chứng chuẩn bị dữ liệu.
+Hồ sơ [freeze đã duyệt](configuration-freeze.json) và [bàn giao kết quả Test](MEMBER_C_HANDOFF.md) ghi cấu hình, metric, chính sách noise và cách đo runtime đã dùng. Giả thuyết không định lượng chưa được ghi trong hồ sơ freeze. Kết luận hiện tại trình bày so sánh mô tả trên các trận giữ lại.

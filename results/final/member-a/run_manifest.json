@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "scope": "Member A Final",
+  "schema_version": "passes21-v1-draft",
+  "provenance": {
+    "schema_version": "passes21-v1-draft",
+    "source_snapshot_sha256": "2ebf16ab36601fe910d1fd6e42aab9c241ffd577bc89ce51826fe780c449a4ef",
+    "split_version": "1.0",
+    "split_membership_hash": "1d0f6b23c78a74f62b2ed9051bf1d618654578611cd2d15bfd948ad0668f6775"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "ipykernel": "7.4.0"
+  },
+  "feature_order": [
+    "x_start_n",
+    "y_start_n"
+  ],
+  "scope_shapes": {
+    "Full Euro": [
+      43695,
+      21
+    ],
+    "Baseline": [
+      1782,
+      21
+    ],
+    "Other49": [
+      41913,
+      21
+    ],
+    "Development": [
+      26633,
+      21
+    ],
+    "Validation": [
+      8718,
+      21
+    ],
+    "Test": [
+      8344,
+      21
+    ]
+  },
+  "protocol_version": "protocol1-c04-draft",
+  "frozen_configuration": {
+    "grid": {
+      "b": 15,
+      "alpha": 0.75,
+      "connectivity": 4
+    },
+    "kmeans": {
+      "n_clusters": 2
+    },
+    "dbscan": {
+      "eps": 0.03,
+      "min_samples": 30
+    }
+  },
+  "verification": {
+    "independent_kernels": 2,
+    "identical_csv_between_runs": 18,
+    "inputs_match_before_and_after_both_runs": true,
+    "integrated": {
+      "executed_cells": 48,
+      "tests": 104,
+      "figures": 16,
+      "tables": 50
+    },
+    "member_a": {
+      "executed_cells": 35,
+      "tests": 93,
+      "figures": 12,
+      "tables": 34
+    },
+    "baseline_parity": "PASS"
+  },
+  "inputs": {
+    "data/raw/events/events_European_Championship.json": "2ebf16ab36601fe910d1fd6e42aab9c241ffd577bc89ce51826fe780c449a4ef",
+    "data/processed/passes_cleaned.csv": "563a4e3a25408f545ef159437144e653ad746d22a037395275f35618ba9e3f34",
+    "results/final-a-verification/splits/euro2016-split-v1.0.csv": "5c91dcfbda69e0de9647e5668bcaf315975fedccf8f099c7de7942c9671012e1",
+    "docs/planning/configuration-freeze.json": "083e268ed6443a9d34b0d0f511656cac478a3edb368115acba90a6cb8a2dabdf",
+    "results/member-c-test/metrics.csv": "8eb12cadc71244d1fcbffb65ff040a3bc5dc90045c82e170281b01f0d91f188f",
+    "results/member-c-test/labels.csv.gz": "2fa24bab208ca3e7f3d75dc763d307aeccad9d2fe67348004fb5f5a45b05ede3",
+    "requirements.txt": "8e6764d0cd449f345ed3cf757e1d3e519d9a9d67da532bbc83a9baedd151ae36",
+    "requirements-notebook.txt": "c78abaade16d8378b1d8bf630ce3082a727608d9f8945a2bec6466df771aedd8"
+  },
+  "outputs": {
+    "results/final/member-a/baseline-other49.csv": "c6921077e8ff8d5023fdcaaab46a89657688a5ac86629eb31a67ddf9c4b24982",
+    "results/final/member-a/by-period.csv": "130a8af2ee1bad38e9a78b1f074b35d728d16dae112de7c6b7a93f07a7821221",
+    "results/final/member-a/by-team.csv": "df9fd05bdabb626f75f32e053020ef9a816deee2d0eb86a9bc56bd3675068d15",
+    "results/final/member-a/correlation-by-match.csv": "3bcb2557fc80c8194c775ba91371329edc8fc18637231e2aee0d9afb4b48a64f",
+    "results/final/member-a/correlation-n.csv": "599be594740774bb930e7028ce485f0a1aa7ee0ee078ca7e488470c87ba4194e",
+    "results/final/member-a/e1-sensitivity.csv": "618a6a8b52f79d6bdb681f5d87dd24407c1dfac70f6b8a59aadd7a509f8eb3b0",
+    "results/final/member-a/occupancy-by-match.csv": "ceec50b4900b07c8dafafb59768c2dd36988bb8056c3b20d9222d5b15e6259a8",
+    "results/final/member-a/other49-distribution.csv": "8b343ac68a98fc8296f9dfa10ca9c909d84e9559a4022530c442ff414b320edc",
+    "results/final/member-a/passes-baseline.csv.gz": "1bdbf632dd3903c0c5625459ff6aa7ca5ce16ffa00da8175252a109c87288059",
+    "results/final/member-a/passes-development.csv.gz": "e860ec45558433f740760f2b61802a653640803f69e87f635b1d5fb3084b7ba0",
+    "results/final/member-a/passes-full-euro.csv.gz": "d7bd70941d231eaafbfc55e66b0aa2e0fab56f742e799e0e5a08543243255952",
+    "results/final/member-a/passes-other49.csv.gz": "b7124668b8ac594d5c6b42f1d469ec859136e0d1254a85c878c38e715f35e564",
+    "results/final/member-a/passes-test.csv.gz": "1d78fa9f7c171c6a94be1f5f69009fb197fd180a53ae88dbd593d7adeb540f84",
+    "results/final/member-a/passes-validation.csv.gz": "bfb88b49fbdd4feb34cfb4033d4bea682539f9b10be392100983070213a1704d",
+    "results/final/member-a/pearson.csv": "edd8f5d8c902603c661b3defc44e39506569a34eed3ba7983ba5246a9f398f14",
+    "results/final/member-a/scope-overview.csv": "d5f1826e81468941e3c655851cf7d0fc0fc23ffcbae931a7ace967eaa85b6d2b",
+    "results/final/member-a/spearman.csv": "b2ffe3472c2f7b801a0b39ba74d0523962d70ccb4d319d89844cdfb5b701bc18",
+    "results/final/member-a/test-label-join.csv": "5556052182ad5ff0bdaceda7acfa10e30d07918c234ef279690ad6f55a311c96"
+  },
+  "verified_notebooks": {
+    "Grid_Based_Clustering_Final.ipynb": "7ca0027fc46b6ca9b4678bc8c073ab8dc90203f8013a062fac4e368592dacb28",
+    "results/final/member-a/executed-member-a.ipynb": "76ce245df40327da61f8b5c5ed189a977027dfb3f3b7c887e83fbd0a3bf1841f"
+  },
+  "input_digest_policy": {
+    "docs/planning/configuration-freeze.json": "SHA-256 after normalizing CRLF to LF"
+  }
+}

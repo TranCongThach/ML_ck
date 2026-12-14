@@ -12,8 +12,9 @@ Hướng câu hỏi để nhóm xem xét là Grid 2D phân cụm vị trí xuấ
 |---|---|
 | A01–A09, A10–A13 Development, A14–A15 Early | PASS theo từng phạm vi. Windows Python 3.13.14, NumPy 2.5.4 là mốc chính. Ubuntu tạm hoãn do M3 lệch Spearman. |
 | Kiểm chứng Windows | 87/87 ca, parity 4.761/4.761, baseline 0 ô lệch. Notebook đã đổi sau các bản sửa lỗi và phần B/C; bản chạy lại đầy đủ ngày 13/12/2026 nằm trong bàn giao cuối. |
-| Bàn giao Early | Kỹ thuật READY, xác nhận giao diện PENDING, phát hành NOT_RELEASED. |
-| Gate A / B / C | PASS / PASS (12/12/2026) / PASS (13/12/2026). A10–A17 Final và C09 xong: [bàn giao cuối](../../results/final/FINAL_HANDOFF.md). |
+| Bàn giao Early | Đã phát hành qua Git ở `17aef6c`. Giao diện đã được kiểm kỹ thuật khi tích hợp nhãn thật Dev/Val/Test. |
+| Gate A / B / C | PASS / PASS (12/12/2026) / PASS (13/12/2026). Notebook nộp đã chạy tích hợp và chứa kết luận so sánh trên Test. [Bàn giao cuối](../../results/final/FINAL_HANDOFF.md). |
+| A10–A17 Final | Đủ bảng, hình, nghiệm thu và gói tái lập. [Manifest Final](../../results/final/member-a/run_manifest.json). |
 
 [Báo cáo kiểm chứng contract](../../results/final-a-verification/a14-a15-early-2026-12-07-4e61c8b2/CONTRACT_VERIFICATION.md)
 
@@ -29,7 +30,7 @@ Wyscout Euro 2016 có 51 trận, 78.140 raw events và 43.695 Pass sạch × 21 
 
 X là `float64` với thứ tự `[x_start_n, y_start_n]` trong `[0,1]`. ID `int64` duy nhất và khớp hàng. `early_inputs` gồm Dev/Val, với X, ID, mask và metadata theo scope. `X_2D` và `event_ids_2d` trỏ Development trong `DEVELOPMENT_MODE`.
 
-Mỗi thuật toán trả `event_id` và `cluster_label` nguyên cho từng điểm. ID cụm từ 0 trở lên. Grid và DBSCAN dùng `-1` cho noise, K-Means chỉ có nhãn không âm. Điểm noise vẫn thuộc bảng sạch. Join 1:1 theo `event_id`. Khi tổng hợp dùng `grid_cluster`, `kmeans_cluster`, `dbscan_cluster`. Gắn thuật toán, cấu hình, scope, contract version, SHA-256 raw snapshot, split version, membership hash và protocol version. Hợp đồng `passes21-v1-draft` đã kiểm join qua fixture; nhãn nghiên cứu thật còn chờ. [Data Contract](../DATA_CONTRACT.md)
+Mỗi thuật toán trả `event_id` và `cluster_label` nguyên cho từng điểm. ID cụm từ 0 trở lên. Grid và DBSCAN dùng `-1` cho noise, K-Means chỉ có nhãn không âm. Điểm noise vẫn thuộc bảng sạch. Join 1:1 theo `event_id`. Khi tổng hợp dùng `grid_cluster`, `kmeans_cluster`, `dbscan_cluster`. Gắn thuật toán, cấu hình, scope, contract version, SHA-256 raw snapshot, split version, membership hash và protocol version. Hợp đồng `passes21-v1-draft` đã được kiểm trên fixture và nhãn thật của ba mô hình. [Data Contract](../DATA_CONTRACT.md)
 
 ## 4. Trách nhiệm thành viên A
 

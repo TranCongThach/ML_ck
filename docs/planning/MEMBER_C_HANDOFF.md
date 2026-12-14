@@ -43,7 +43,7 @@ K-Means đạt Silhouette cao nhất và gán toàn bộ điểm trong lần đ�
 
 - [Bảng chỉ số và cấu hình](../../results/member-c-test/metrics.csv) và [nhãn theo event_id](../../results/member-c-test/labels.csv.gz). Nhãn `-1` là nhiễu. File nhãn có 25.032 dòng dữ liệu, đúng 8.344 ID duy nhất cho mỗi mô hình và cùng tập ID giữa ba mô hình.
 - Đối chiếu kết quả với freeze theo phạm vi, cấu hình, số dòng, phiên bản schema, hash nguồn và hash membership. Số cụm, số điểm đã gán và số nhiễu trong bảng khớp file nhãn.
-- Notebook ghép các cell A/B/C hiện có đã chạy từ đầu và qua 100 phép kiểm được thực thi trong notebook. Chạy lại với biến môi trường `ML_CK_TEST_OUTPUT` trỏ tới một thư mục mới để tái lập Test. Kết quả đánh giá đã được khóa kỹ thuật. C09 còn bước tích hợp bàn giao Final của A sau khi pha Final của nhóm được mở.
+- Lượt ghép A/B/C ban đầu qua 100 ca kiểm. Bản nộp có thêm A Final, qua 104 ca kiểm, có bảng Test, hình cụm và thảo luận mô hình dưới mục đánh giá. Để tái lập Test, đặt biến `ML_CK_TEST_OUTPUT` tới thư mục mới và đặt `INCLUDE_FINAL_REPORT = False` nếu chỉ chạy lượt Test. [Notebook nộp](../../Grid_Based_Clustering_Final.ipynb) · [Bàn giao tích hợp](../../results/final/FINAL_HANDOFF.md)
 
 SHA-256 của hai tệp kết quả đã khóa:
 
