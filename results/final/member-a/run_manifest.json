@@ -80,6 +80,9 @@
     },
     "baseline_parity": "PASS"
   },
+  "input_digest_policy": {
+    "docs/planning/configuration-freeze.json": "SHA-256 after normalizing CRLF to LF"
+  },
   "inputs": {
     "data/raw/events/events_European_Championship.json": "2ebf16ab36601fe910d1fd6e42aab9c241ffd577bc89ce51826fe780c449a4ef",
     "data/processed/passes_cleaned.csv": "563a4e3a25408f545ef159437144e653ad746d22a037395275f35618ba9e3f34",
@@ -111,10 +114,7 @@
     "results/final/member-a/test-label-join.csv": "5556052182ad5ff0bdaceda7acfa10e30d07918c234ef279690ad6f55a311c96"
   },
   "verified_notebooks": {
-    "Grid_Based_Clustering_Final.ipynb": "7ca0027fc46b6ca9b4678bc8c073ab8dc90203f8013a062fac4e368592dacb28",
-    "results/final/member-a/executed-member-a.ipynb": "76ce245df40327da61f8b5c5ed189a977027dfb3f3b7c887e83fbd0a3bf1841f"
-  },
-  "input_digest_policy": {
-    "docs/planning/configuration-freeze.json": "SHA-256 after normalizing CRLF to LF"
+    "Grid_Based_Clustering_Final.ipynb": "28cae8a15313ef9647023bc860b1c61384a9f45de7bfb034979f015d9aa38523",
+    "results/final/member-a/executed-member-a.ipynb": "54296f114f902594719e88a2a2c7ce0a505a26c0058920556fba6859ac3bc633"
   }
 }
